@@ -1,4 +1,3 @@
-import { weightsBody } from './essays/weights'
 import { collusionBody } from './essays/collusion'
 
 // Edit copy here. Everything on the site reads from this file.
@@ -29,15 +28,6 @@ export type Essay = {
 }
 
 export const essays: Essay[] = [
-  {
-    title: "Can an LLM Repair Another Network's Weights in One Shot?",
-    date: 'Draft',
-    slug: 'llm-weight-editing',
-    category: 'Weight editing',
-    rank: 'Draft · Not yet published',
-    summary: 'A language model read a trained car controller and wrote new weights in one reply. What the results show, and what they do not.',
-    body: weightsBody,
-  },
   {
     title: 'When AI Agents Collude',
     date: 'July 2026',
