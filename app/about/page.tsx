@@ -1,21 +1,19 @@
-export default function About() {
+import { about } from '../../lib/content'
+
+export const metadata = { title: 'About · Navien Potheri' }
+
+export default function AboutPage() {
   return (
-    <article className="space-y-8">
-      <h1 className="font-serif text-5xl">About</h1>
-      <div className="space-y-6 text-lg leading-8 text-neutral-700">
-        <p>
-          I’m interested in the gap between computation and cognition — why today’s AI systems can compute remarkably well, yet still fall short of the persistent, adaptive, and embodied intelligence we associate with human cognition.
-        </p>
-        <p>
-          My interests span representation learning, probabilistic modeling, active inference, world models, and hierarchical learning systems. I care about how intelligent systems construct internal models of themselves and the world, reason under uncertainty, and continually adapt from experience.
-        </p>
-        <p>
-          Previously, I worked on applied machine learning problems involving weak supervision, noisy labels, ambiguous targets, and scalable model development. I’m currently building a stealth startup exploring what computing looks like when intelligence becomes continuous rather than session-based.
-        </p>
-        <p>
-          I left Meta to buy myself time to study intelligence full-time, funding that decision by building an artisanal furniture business. The ideas that emerged during those years became the foundation for the company I’m building today.
-        </p>
+    <div className="space-y-8">
+      <header className="space-y-3">
+        <span className="sticker">who is this guy</span>
+        <h1 className="font-serif text-4xl font-semibold tracking-tight">{about.headline}</h1>
+      </header>
+      <div className="card space-y-5 p-6 text-lg leading-8 text-neutral-800">
+        {about.paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
       </div>
-    </article>
+    </div>
   )
 }

@@ -133,24 +133,58 @@ export const researchInterests = [
   { title: 'Continuous belief-state architectures', body: 'Moving past episodic calculation toward persistent tracking.' },
 ]
 
-export const books = [
-  { title: 'Gödel, Escher, Bach', author: 'Douglas R. Hofstadter', note: 'The strange-loops book. Where this whole obsession started.' },
-  { title: 'Behave', author: 'Robert Sapolsky', note: 'Behavior traced from milliseconds before action to evolutionary time.' },
-  { title: 'The Beginning of Infinity', author: 'David Deutsch', note: 'Explanation, progress, and open-ended knowledge.' },
-  { title: 'The Alignment Problem', author: 'Brian Christian', note: 'Why closed training setups break in the wild.' },
-  { title: 'Superintelligence', author: 'Nick Bostrom', note: 'The map of strategic landscapes. Heavy, necessary.' },
-  { title: 'Out of Control', author: 'Kevin Kelly', note: 'Why open-world agency has to be grown, not assembled.' },
-  { title: 'Skin in the Game', author: 'Nassim Nicholas Taleb', note: 'Path dependency and why optimization without risk rots.' },
-  { title: 'Why We Die', author: 'Venki Ramakrishnan', note: 'Biological error-minimization and the limits of finite life.' },
-  { title: 'Project Hail Mary', author: 'Andy Weir', note: 'Deduction under extreme constraints. Pure joy.' },
-  { title: 'The Vegetarian', author: 'Han Kang', note: 'Institutional non-compliance and the collapse of social norms.' },
+export type Book = { title: string; author: string; note: string; cover: string }
+
+export const books: Book[] = [
+  { title: 'Gödel, Escher, Bach', author: 'Douglas R. Hofstadter', note: 'Strange loops and self-reference. Where this obsession started.', cover: '/books/godel-escher-bach.jpg' },
+  { title: 'Behave', author: 'Robert Sapolsky', note: 'Behavior traced from milliseconds before an action to evolutionary time.', cover: '/books/behave.jpg' },
+  { title: 'The Beginning of Infinity', author: 'David Deutsch', note: 'Explanation, progress, and open-ended knowledge creation.', cover: '/books/beginning-of-infinity.jpg' },
+  { title: 'The Alignment Problem', author: 'Brian Christian', note: 'Why closed training setups break in the wild.', cover: '/books/alignment-problem.jpg' },
+  { title: 'Superintelligence', author: 'Nick Bostrom', note: 'The map of strategic landscapes. Heavy, and necessary.', cover: '/books/superintelligence.jpg' },
+  { title: 'Out of Control', author: 'Kevin Kelly', note: 'Why open-world agency has to be grown, not assembled.', cover: '/books/out-of-control.jpg' },
+  { title: 'Skin in the Game', author: 'Nassim Nicholas Taleb', note: 'Path dependency, and why optimization without risk rots.', cover: '/books/skin-in-the-game.jpg' },
+  { title: 'Why We Die', author: 'Venki Ramakrishnan', note: 'Biological error-minimization and the limits of a finite life.', cover: '/books/why-we-die.jpg' },
+  { title: 'Project Hail Mary', author: 'Andy Weir', note: 'Deduction under extreme constraints. Pure joy.', cover: '/books/project-hail-mary.jpg' },
+  { title: 'The Vegetarian', author: 'Han Kang', note: 'Institutional non-compliance and the collapse of social norms.', cover: '/books/the-vegetarian.jpg' },
 ]
 
-export type Repo = { name: string; description: string; url: string; tag: string }
+export type Repo = { name: string; description: string; tag: string; url?: string }
 
+// The four projects to feature.
 export const repos: Repo[] = [
-  { name: 'Gbrain', description: 'Cognitive architectures, state-space representations, and system modeling.', url: 'https://github.com/navienpotheri/Gbrain', tag: 'Core Framework' },
-  { name: 'multimodal-audio-suite', description: 'Audio processing and feature extraction for cross-modal signal representation.', url: 'https://github.com/navienpotheri/multimodal-audio-suite', tag: 'Audio ML' },
-  { name: 'sentence-transformers-gpt', description: 'Sentence embeddings, dense representation extraction, transformer semantic alignment.', url: 'https://github.com/navienpotheri/sentence-transformers-gpt', tag: 'NLP / Embeddings' },
-  { name: 'ideogram4-lora-study', description: 'LoRA adapters isolating specific visual and generation constraints.', url: 'https://github.com/navienpotheri/ideogram4-lora-study', tag: 'Generative ML' },
+  {
+    name: 'Topological detector',
+    tag: 'Drift detection',
+    url: 'https://github.com/navienpotheri/Topological-detector',
+    description: "Flags model drift and breach from the topology of a model's internal states, using persistent homology and Betti numbers, before an action is committed.",
+  },
+  {
+    name: 'Ambient assistant',
+    tag: 'Agents · Beta',
+    url: 'https://github.com/navienpotheri/ambient-assistant',
+    description: 'An ambient AI assistant that works in the background and reaches people where they already are. In beta, testable over WhatsApp.',
+  },
+  {
+    name: 'GBrain',
+    tag: 'Memory · RAG',
+    url: 'https://github.com/navienpotheri/Gbrain',
+    description: 'A memory layer built on top of my digital life. It turns digital artifacts into a structured semantic knowledge graph for LLM retrieval.',
+  },
+  {
+    name: 'Synthetic entropy tracker',
+    tag: 'Multi-agent · Collapse',
+    description: 'Detects early model collapse in recursively trained multi-agent systems by measuring Shannon entropy over the singular-value spectrum of the embedding matrix. Manuscript stage; no public repository yet.',
+  },
 ]
+
+export const about = {
+  headline: 'About',
+  paragraphs: [
+    "I'm Navien Potheri. I work on the gap between computation and cognition: why systems that calculate so well still fail to understand what they are doing, and what it takes to keep them reliable when nobody is watching.",
+    'Before this, I worked in machine learning for Trust & Safety at Meta, training and evaluating classifiers for harmful and adversarial content on large, noisy datasets. That work taught me that labels lie, distributions shift, and the unglamorous verification step is where most systems break.',
+    'Now I am building Deep Transformation AI, a stealth startup that builds governance and safety infrastructure for autonomous agents. Our core tool is a simulated society of courts, banks, markets, and a research centre, where agents earn and spend credits and we can watch them misbehave before they touch anything real.',
+    'My research covers multi-agent misalignment, runtime monitoring that catches drift before an action is committed, and evaluations that hold up on conditions the model has not seen. I am also interested in AI governance where it meets technical evidence.',
+    'Outside the work, I run an artisanal furniture studio, which taught me more about constraints and physical systems than most papers did. I left Meta to buy time to study intelligence full-time. That bet is still running.',
+    'Open to research-engineering, evaluation and red-teaming roles, fellowships, and focused collaborations. Based in India, remote, and able to travel.',
+  ],
+}

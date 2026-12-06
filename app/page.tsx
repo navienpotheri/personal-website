@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import CopyEmail from './components/CopyEmail'
 import Image from 'next/image'
 import profilePhoto from './profile.png'
 import { hero, currently, essays, research, manuscripts, books } from '../lib/content'
@@ -15,7 +16,7 @@ export default function Home() {
           <p className="text-lg leading-relaxed text-neutral-700">{hero.intro}</p>
           <div className="flex flex-wrap gap-3 pt-2 font-mono text-sm">
             <Link href="/research" className="card px-4 py-2 no-underline">Read the research →</Link>
-            <a href="mailto:navien.pr@gmail.com?subject=Hello%20from%20the%20website" className="card px-4 py-2 no-underline">Say hi ✉</a>
+            <CopyEmail />
           </div>
         </div>
 
