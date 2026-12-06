@@ -2,19 +2,121 @@
 
 :root {
   color-scheme: light;
+  --paper: #fbf8f1;
+  --ink: #1f2a37;
+  --rule: #d6e2ee;
+  --margin: #ff8a80;
+  --accent: #e0492f;
+  --highlight: #fff1a8;
+  --card: #fffef9;
 }
 
 body {
-  background: #fafafa;
-  color: #111111;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+  color: var(--ink);
+}
+
+main {
+  border-left: 2px solid var(--margin);
+  padding-left: 2.5rem;
 }
 
 a {
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+  color: var(--ink);
 }
+a:hover { color: var(--accent); }
 
 ::selection {
-  background: #111111;
-  color: #ffffff;
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+/* Notebook cards: slightly lifted sheets with a tape strip */
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid #b8c7d9;
+  box-shadow: 3px 3px 0 #b8c7d9;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #b8c7d9;
+}
+.card:first-child::before,
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 64px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 241, 168, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Stamp-style label, like a rubber stamp on a page */
+.sticker {
+  display: inline-block;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  padding: 0.1rem 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  color: #51606f;
+  border: 1px dashed #8a9bb0;
+  border-radius: 3px;
+  padding: 0 0.4rem;
+  background: #fff;
+}
+
+/* Highlighter on key phrases */
+.squiggle {
+  background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 92%, transparent 92%);
+  padding: 0 0.1em;
+}
+
+/* Window chrome for the Research page (the hybrid part) */
+.window {
+  border: 1px solid #8a9bb0;
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: 3px 3px 0 #b8c7d9;
+  overflow: hidden;
+}
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #eef3f8;
+  border-bottom: 1px solid #b8c7d9;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  color: #51606f;
+}
+.window-bar .dot { width: 9px; height: 9px; border-radius: 999px; background: #b8c7d9; }
+.window-bar .dot:first-child { background: #ff8a80; }
+
+.wiggle:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
 }
